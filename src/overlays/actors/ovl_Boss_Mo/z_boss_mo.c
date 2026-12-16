@@ -812,8 +812,8 @@ void BossMo_Tentacle(BossMo* this, PlayState* play) {
             }
             Math_ApproachF(&this->waterLevelMod, -5.0f, 0.1f, 0.4f);
             sp1B4 = this->tentRot[15].x;
-            if (CHECK_BTN_ALL(play->state.input[0].press.button, BTN_A) ||
-                CHECK_BTN_ALL(play->state.input[0].press.button, BTN_B)) {
+            if (CHECK_BTN_ALL(play->state.input[0].press.button, BTN_NOTA) ||
+                CHECK_BTN_ALL(play->state.input[0].press.button, BTN_NOTB)) {
                 this->mashCounter++;
             }
             for (indS1 = 0; indS1 < 41; indS1++) {

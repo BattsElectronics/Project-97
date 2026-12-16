@@ -15,6 +15,8 @@
 #define BTN_CDOWN       0x0004
 #define BTN_CLEFT       0x0002
 #define BTN_CRIGHT      0x0001
+#define BTN_NOTB           0x8000
+#define BTN_NOTA           0x4000
 
 #define CHECK_BTN_ANY(state, combo) (((state) & (combo)) != 0)
 

@@ -194,9 +194,9 @@ static Gfx* draw_trace(Gfx* gfx, s32 y, u8 startEvent, u8 endEvent, Color_RGBA8_
 }
 
 void Profiler_Draw(GraphicsContext* gfxCtx) {
-    if (gProfilerMode == PROFILER_MODE_DISABLE) {
+    
         return;
-    }
+    
 
     {
         u32 prevInt = __osDisableInt();

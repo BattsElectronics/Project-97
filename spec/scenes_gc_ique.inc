@@ -1854,7 +1854,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "syotes_scene"
     romalign 0x1000
@@ -1896,7 +1895,6 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/test_levels/depth_test/depth_test_room_0.o"
     number 3
 endseg
-
 
 beginseg
     name "spot00_scene"
@@ -2378,7 +2376,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "testroom_scene"
     romalign 0x1000
@@ -2421,7 +2418,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "kenjyanoma_scene"
     compress
@@ -2462,7 +2458,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "sutaru_scene"
     romalign 0x1000
@@ -2476,7 +2471,6 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/test_levels/sutaru/sutaru_room_0.o"
     number 3
 endseg
-
 
 beginseg
     name "link_home_scene"
@@ -2750,7 +2744,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "sasatest_scene"
     romalign 0x1000
@@ -2764,7 +2757,6 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/test_levels/sasatest/sasatest_room_0.o"
     number 3
 endseg
-
 
 beginseg
     name "market_alley_scene"
@@ -3502,7 +3494,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "hairal_niwa2_scene"
     romalign 0x1000
@@ -3516,7 +3507,6 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/indoors/hairal_niwa2/hairal_niwa2_room_0.o"
     number 3
 endseg
-
 
 beginseg
     name "hakasitarelay_scene"
@@ -3990,7 +3980,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "besitu_scene"
     romalign 0x1000
@@ -4004,7 +3993,6 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/test_levels/besitu/besitu_room_0.o"
     number 3
 endseg
-
 
 beginseg
     name "face_shop_scene"
@@ -4062,7 +4050,6 @@ beginseg
     number 3
 endseg
 
-
 beginseg
     name "test01_scene"
     romalign 0x1000
@@ -4076,7 +4063,6 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/test_levels/test01/test01_room_0.o"
     number 3
 endseg
-
 
 beginseg
     name "triforceroom_scene"
@@ -4113,6 +4099,192 @@ beginseg
     include "$(BUILD_DIR)/assets/scenes/overworld/hyrulefieldac/hyrulefieldac_room_0_main.o"
     include "$(BUILD_DIR)/assets/scenes/overworld/hyrulefieldac/hyrulefieldac_room_0_model_info.o"
     include "$(BUILD_DIR)/assets/scenes/overworld/hyrulefieldac/hyrulefieldac_room_0_model.o"
+    number 3
+endseg
+
+beginseg
+    name "old_lake_hylia_scene"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_lake_hylia/old_lake_hylia_scene_main.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_lake_hylia/old_lake_hylia_scene_col.o"
+    number 2
+endseg
+
+beginseg
+    name "old_lake_hylia_room_0"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_lake_hylia/old_lake_hylia_room_0_main.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_lake_hylia/old_lake_hylia_room_0_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_lake_hylia/old_lake_hylia_room_0_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_scene"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_scene_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_scene_col.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_scene_tex.o"
+    number 2
+endseg
+
+beginseg
+    name "fstdan_room_0"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_0_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_0_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_0_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_1"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_1_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_1_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_1_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_2"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_2_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_2_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_2_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_3"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_3_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_3_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_3_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_4"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_4_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_4_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_4_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_5"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_5_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_5_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_5_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_6"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_6_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_6_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_6_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_7"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_7_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_7_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_7_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_8"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_8_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_8_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_8_model.o"
+    number 3
+endseg
+
+beginseg
+    name "fstdan_room_9"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_9_main.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_9_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/dungeons/fstdan/fstdan_room_9_model.o"
+    number 3
+endseg
+
+beginseg
+    name "sw97_hyrule_field_scene"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/overworld/sw97_hyrule_field/sw97_hyrule_field_scene_main.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/sw97_hyrule_field/sw97_hyrule_field_scene_col.o"
+    number 2
+endseg
+
+beginseg
+    name "sw97_hyrule_field_room_0"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/overworld/sw97_hyrule_field/sw97_hyrule_field_room_0_main.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/sw97_hyrule_field/sw97_hyrule_field_room_0_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/sw97_hyrule_field/sw97_hyrule_field_room_0_model.o"
+    number 3
+endseg
+
+beginseg
+    name "npctest_scene"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/misc/npctest/npctest_scene_main.o"
+    include "$(BUILD_DIR)/assets/scenes/misc/npctest/npctest_scene_col.o"
+    number 2
+endseg
+
+beginseg
+    name "npctest_room_0"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/misc/npctest/npctest_room_0_main.o"
+    include "$(BUILD_DIR)/assets/scenes/misc/npctest/npctest_room_0_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/misc/npctest/npctest_room_0_model.o"
+    number 3
+endseg
+
+beginseg
+    name "old_kakariko_village_scene"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_kakariko_village/old_kakariko_village_scene_main.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_kakariko_village/old_kakariko_village_scene_col.o"
+    number 2
+endseg
+
+beginseg
+    name "old_kakariko_village_room_0"
+    compress
+    romalign 0x1000
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_kakariko_village/old_kakariko_village_room_0_main.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_kakariko_village/old_kakariko_village_room_0_model_info.o"
+    include "$(BUILD_DIR)/assets/scenes/overworld/old_kakariko_village/old_kakariko_village_room_0_model.o"
     number 3
 endseg
 

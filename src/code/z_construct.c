@@ -18,6 +18,9 @@ void Interface_Destroy(PlayState* play) {
 
 #define ICON_ITEM_SEGMENT_SIZE (4 * ITEM_ICON_SIZE)
 
+#define CbuttonScale 1.13
+#define BbuttonScale 1.23
+
 void Interface_Init(PlayState* play) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
     u32 parameterSize;
@@ -408,10 +411,10 @@ void Regs_InitDataImpl(void) {
     R_ITEM_BTN_Y(1) = C_LEFT_BUTTON_Y;
     R_ITEM_BTN_Y(2) = C_DOWN_BUTTON_Y;
     R_ITEM_BTN_Y(3) = C_RIGHT_BUTTON_Y;
-    R_ITEM_BTN_DD(0) = 575;
-    R_ITEM_BTN_DD(1) = 620;
-    R_ITEM_BTN_DD(2) = 620;
-    R_ITEM_BTN_DD(3) = 620;
+    R_ITEM_BTN_DD(0) = (575 / BbuttonScale);
+    R_ITEM_BTN_DD(1) = (620 / CbuttonScale);
+    R_ITEM_BTN_DD(2) = (620 / CbuttonScale);
+    R_ITEM_BTN_DD(3) = (620 / CbuttonScale);
     R_ITEM_ICON_X(1) = C_LEFT_BUTTON_X;
     R_ITEM_ICON_X(2) = C_DOWN_BUTTON_X;
     R_ITEM_ICON_X(3) = C_RIGHT_BUTTON_X;
@@ -679,13 +682,13 @@ void Regs_InitDataImpl(void) {
     R_KALEIDO_PROMPT_CURSOR_ALPHA = 100;
     R_KALEIDO_PROMPT_CURSOR_ALPHA_STATE = 0;
     R_KALEIDO_PROMPT_CURSOR_ALPHA_TIMER = 10;
-    R_ITEM_AMMO_X(1) = C_LEFT_BUTTON_X + 1;
-    R_ITEM_AMMO_X(2) = C_DOWN_BUTTON_X + 1;
-    R_ITEM_AMMO_X(3) = C_RIGHT_BUTTON_X + 1;
+    R_ITEM_AMMO_X(1) = C_LEFT_BUTTON_X + 8;
+    R_ITEM_AMMO_X(2) = C_DOWN_BUTTON_X + 8;
+    R_ITEM_AMMO_X(3) = C_RIGHT_BUTTON_X + 8;
     R_ITEM_AMMO_Y(0) = B_BUTTON_Y + 18;
-    R_ITEM_AMMO_Y(1) = C_LEFT_BUTTON_Y + 17;
-    R_ITEM_AMMO_Y(2) = C_DOWN_BUTTON_Y + 17;
-    R_ITEM_AMMO_Y(3) = C_RIGHT_BUTTON_Y + 17;
+    R_ITEM_AMMO_Y(1) = C_LEFT_BUTTON_Y + 25;
+    R_ITEM_AMMO_Y(2) = C_DOWN_BUTTON_Y + 25;
+    R_ITEM_AMMO_Y(3) = C_RIGHT_BUTTON_Y + 25;
     VREG(72) = 0;
     VREG(73) = 0;
     VREG(74) = 0;
@@ -694,10 +697,10 @@ void Regs_InitDataImpl(void) {
     R_ITEM_ICON_WIDTH(1) = 24;
     R_ITEM_ICON_WIDTH(2) = 24;
     R_ITEM_ICON_WIDTH(3) = 24;
-    R_ITEM_BTN_WIDTH(0) = 29;
-    R_ITEM_BTN_WIDTH(1) = 27;
-    R_ITEM_BTN_WIDTH(2) = 27;
-    R_ITEM_BTN_WIDTH(3) = 27;
+    R_ITEM_BTN_WIDTH(0) = (29 * BbuttonScale);
+    R_ITEM_BTN_WIDTH(1) = (27 * CbuttonScale);
+    R_ITEM_BTN_WIDTH(2) = (27 * CbuttonScale);
+    R_ITEM_BTN_WIDTH(3) = (27 * CbuttonScale);
     VREG(84) = 0;
     VREG(85) = 50;
     VREG(86) = 0;

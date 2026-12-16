@@ -165,14 +165,14 @@ void EnMag_Destroy(Actor* thisx, PlayState* play) {
 #if OOT_VERSION < GC_US || PLATFORM_IQUE
 void EnMag_CheckSramResetCode(PlayState* play, EnMag* this) {
     static s32 sSramResetCode[] = {
-        BTN_DUP, BTN_DDOWN,  BTN_DLEFT, BTN_DRIGHT, BTN_START, BTN_B, BTN_CDOWN,
-        BTN_L,   BTN_CRIGHT, BTN_CLEFT, BTN_A,      BTN_CUP,   BTN_R, BTN_Z,
+        BTN_DUP, BTN_DDOWN,  BTN_DLEFT, BTN_DRIGHT, BTN_START, BTN_NOTB, BTN_CDOWN,
+        BTN_L,   BTN_CRIGHT, BTN_CLEFT, BTN_NOTA,      BTN_CUP,   BTN_R, BTN_Z,
     };
     Input* input = &play->state.input[2];
     s32 var_v1;
 
     var_v1 =
-        play->state.input[2].cur.button & (BTN_A | BTN_B | BTN_Z | BTN_START | BTN_DUP | BTN_DDOWN | BTN_DLEFT |
+        play->state.input[2].cur.button & (BTN_NOTA | BTN_NOTB | BTN_Z | BTN_START | BTN_DUP | BTN_DDOWN | BTN_DLEFT |
                                            BTN_DRIGHT | BTN_L | BTN_R | BTN_CUP | BTN_CDOWN | BTN_CLEFT | BTN_CRIGHT);
     if (var_v1 == this->unk_E31C) {
         this->unk_E320--;
@@ -218,8 +218,8 @@ void EnMag_Update(Actor* thisx, PlayState* play) {
 
     if (gSaveContext.fileNum != 0xFEDC) {
         if (this->globalState < MAG_STATE_DISPLAY) {
-            if (CHECK_BTN_ALL(input->press.button, BTN_START) || CHECK_BTN_ALL(input->press.button, BTN_A) ||
-                CHECK_BTN_ALL(input->press.button, BTN_B)) {
+            if (CHECK_BTN_ALL(input->press.button, BTN_START) || CHECK_BTN_ALL(input->press.button, BTN_NOTA) ||
+                CHECK_BTN_ALL(input->press.button, BTN_NOTB)) {
 
                 SFX_PLAY_CENTERED(NA_SE_SY_PIECE_OF_HEART);
 
@@ -252,8 +252,8 @@ void EnMag_Update(Actor* thisx, PlayState* play) {
             }
         } else if (this->globalState >= MAG_STATE_DISPLAY) {
             if (sDelayTimer == 0) {
-                if (CHECK_BTN_ALL(input->press.button, BTN_START) || CHECK_BTN_ALL(input->press.button, BTN_A) ||
-                    CHECK_BTN_ALL(input->press.button, BTN_B)) {
+                if (CHECK_BTN_ALL(input->press.button, BTN_START) || CHECK_BTN_ALL(input->press.button, BTN_NOTA) ||
+                    CHECK_BTN_ALL(input->press.button, BTN_NOTB)) {
 
                     if (play->transitionTrigger != TRANS_TRIGGER_START) {
                         Audio_SetCutsceneFlag(0);

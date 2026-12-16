@@ -200,7 +200,7 @@ s32 EnTorch2_SwingSword(PlayState* play, Input* input, Player* this) {
                     break;
             }
         }
-        input->cur.button = BTN_B;
+        input->cur.button = BTN_NOTB;
         return 1;
     }
     return 0;
@@ -211,7 +211,7 @@ void EnTorch2_Backflip(Player* this, Input* input, Actor* thisx) {
     sStickAngle = thisx->yawTowardsPlayer + 0x8000;
     sStickTilt = 127.0f;
     sZTargetFlag = true;
-    input->cur.button = BTN_A;
+    input->cur.button = BTN_NOTA;
     this->invincibilityTimer = 10;
     sCounterState = 0;
 }
@@ -246,7 +246,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                     sDodgeRollState = 1;
                     sStickAngle = this->actor.yawTowardsPlayer;
                     sStickTilt = 127.0f;
-                    input->cur.button = BTN_A;
+                    input->cur.button = BTN_NOTA;
                     sZTargetFlag = false;
                     sp66 = mainCam->camDir.y - sStickAngle;
                     sInput.cur.stick_x = sStickTilt * Math_SinS(sp66);
@@ -307,7 +307,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                 sDodgeRollState = 1;
                 sStickAngle = this->actor.yawTowardsPlayer;
                 sStickTilt = 127.0f;
-                input->cur.button = BTN_A;
+                input->cur.button = BTN_NOTA;
             } else if (sJumpslashTimer == 0) {
 
                 // Handles Dark Link's initial reaction to jumpslashes
@@ -324,7 +324,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                     sStickTilt = 127.0f;
                     sJumpslashTimer = 15;
                     sJumpslashFlag = false;
-                    input->cur.button |= BTN_A;
+                    input->cur.button |= BTN_NOTA;
 
                     // Handles jumping on Link's sword
 
@@ -343,7 +343,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                     if (((u32)sSwordJumpTimer == 0) ||
                         ((player->invincibilityTimer > 0) && (this->meleeWeaponState == 0))) {
                         this->actor.world.rot.y = this->actor.shape.rot.y = this->actor.yawTowardsPlayer;
-                        input->cur.button = BTN_A;
+                        input->cur.button = BTN_NOTA;
                         player->stateFlags3 &= ~PLAYER_STATE3_2;
                         sStickTilt = 127.0f;
                         player->skelAnime.curFrame = 3.0f;
@@ -391,7 +391,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                                 player->skelAnime.curFrame = 2.0f;
                                 LinkAnimation_Update(play, &player->skelAnime);
                                 sHoldShieldTimer = 0;
-                                input->cur.button = BTN_A;
+                                input->cur.button = BTN_NOTA;
                             } else {
                                 EnTorch2_Backflip(this, input, &this->actor);
                             }
@@ -400,7 +400,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                             // Handles reactions to all other sword attacks
 
                             sStickAngle = thisx->yawTowardsPlayer;
-                            input->cur.button = BTN_B;
+                            input->cur.button = BTN_NOTB;
 
                             if (player->meleeWeaponAnimation <= PLAYER_MWA_FORWARD_COMBO_2H) {
                                 sStickTilt = 0.0f;
@@ -417,7 +417,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                             } else {
                                 EnTorch2_Backflip(this, input, &this->actor);
                             }
-                            if (!CHECK_BTN_ANY(input->cur.button, BTN_A | BTN_R) && (this->meleeWeaponState == 0) &&
+                            if (!CHECK_BTN_ANY(input->cur.button, BTN_NOTA | BTN_R) && (this->meleeWeaponState == 0) &&
                                 (player->meleeWeaponState != 0)) {
                                 sCounterState = 1;
                             }
@@ -476,7 +476,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                 // Handles Dark Link's counterattack to jumpslashes
 
             } else if (sJumpslashFlag && (sAlpha == 255) && (this->actor.velocity.y > 0)) {
-                input->cur.button |= BTN_B;
+                input->cur.button |= BTN_NOTB;
             } else if (!sJumpslashFlag && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
                 this->actor.world.rot.y = this->actor.shape.rot.y = this->actor.yawTowardsPlayer;
                 sStickAngle = this->actor.yawTowardsPlayer;
@@ -485,7 +485,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
                     sStickTilt = 127.0f;
                     sZTargetFlag = true;
                 }
-                input->cur.button |= BTN_A;
+                input->cur.button |= BTN_NOTA;
                 sJumpslashFlag = true;
                 this->invincibilityTimer = 10;
             }
@@ -581,7 +581,7 @@ void EnTorch2_Update(Actor* thisx, PlayState* play2) {
         input->cur.button = ((sCounterState == 0) && (this->meleeWeaponState == 0)) ? BTN_R : input->cur.button ^ BTN_R;
     }
     input->rel.button = input->prev.button & pad54;
-    input->prev.button = input->cur.button & (u16) ~(BTN_A | BTN_B);
+    input->prev.button = input->cur.button & (u16) ~(BTN_NOTA | BTN_NOTB);
     PadUtils_UpdateRelXY(input);
 
     input->press.stick_x += (s8)(input->cur.stick_x - input->prev.stick_x);

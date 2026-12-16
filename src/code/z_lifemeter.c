@@ -290,12 +290,22 @@ s32 func_80078E84(PlayState* play) {
     return 0;
 }
 
+// heart frames 12 3 2 8 3
+
 static void* sHeartTextures[] = {
     gHeartFullTex,         gHeartQuarterTex,      gHeartQuarterTex,      gHeartQuarterTex,
     gHeartQuarterTex,      gHeartQuarterTex,      gHeartHalfTex,         gHeartHalfTex,
     gHeartHalfTex,         gHeartHalfTex,         gHeartHalfTex,         gHeartThreeQuarterTex,
     gHeartThreeQuarterTex, gHeartThreeQuarterTex, gHeartThreeQuarterTex, gHeartThreeQuarterTex,
 };
+
+static void* sHeartOldTextures[] = {
+    gHeartSmallTex,         gHeartNormalTex,      gHeartMediumTex,      gHeartLargeTex,
+};
+
+s16 HeartTimer = 1;
+s16 heartframes = 1;
+s16 HeartRate = 10;
 
 static void* sHeartDDTextures[] = {
     gDefenseHeartFullTex,         gDefenseHeartQuarterTex,      gDefenseHeartQuarterTex,
@@ -305,6 +315,7 @@ static void* sHeartDDTextures[] = {
     gDefenseHeartThreeQuarterTex, gDefenseHeartThreeQuarterTex, gDefenseHeartThreeQuarterTex,
     gDefenseHeartThreeQuarterTex,
 };
+
 
 void Health_DrawMeter(PlayState* play) {
     s32 pad[5];
@@ -329,13 +340,6 @@ void Health_DrawMeter(PlayState* play) {
     u8* curBgImgLoaded = NULL;
     s32 ddHeartCountMinusOne = gSaveContext.save.info.inventory.defenseHearts - 1;
 
-    u8 posY = 0;
-
-#if IS_INV_EDITOR_ENABLED
-    if (IS_INV_EDITOR_ACTIVE) {
-        posY = gDebug.invDebug.miscDebug.hudTopPosY;
-    }
-#endif
 
     OPEN_DISPS(gfxCtx, "../z_lifemeter.c", 353);
 
@@ -348,7 +352,6 @@ void Health_DrawMeter(PlayState* play) {
     offsetX = 0.0f;
 
     for (heartIndex = 0; heartIndex < totalHeartCount; heartIndex++) {
-        if ((ddHeartCountMinusOne < 0) || (heartIndex > ddHeartCountMinusOne)) {
             if (heartIndex < fullHeartCount) {
                 if (curColorSet != 0) {
                     curColorSet = 0;
@@ -373,7 +376,7 @@ void Health_DrawMeter(PlayState* play) {
                     curColorSet = 2;
                     gDPPipeSync(OVERLAY_DISP++);
                     gDPSetPrimColor(OVERLAY_DISP++, 0, 0, interfaceCtx->heartsPrimR[0], interfaceCtx->heartsPrimG[0],
-                                    interfaceCtx->heartsPrimB[0], interfaceCtx->healthAlpha);
+                                    interfaceCtx->heartsPrimB[0], 60);
                     gDPSetEnvColor(OVERLAY_DISP++, interfaceCtx->heartsEnvR[0], interfaceCtx->heartsEnvG[0],
                                    interfaceCtx->heartsEnvB[0], 255);
                 }
@@ -387,62 +390,31 @@ void Health_DrawMeter(PlayState* play) {
                                    interfaceCtx->heartsEnvB[1], 255);
                 }
             }
+            if (HeartTimer >= 27 * HeartRate) {HeartTimer = 1;}
+            HeartTimer++;
+            if (HeartTimer <= 12 * HeartRate) {heartframes = 0
+            ;} else if (HeartTimer <= 15 * HeartRate) {heartframes = 1
+            ;} else if (HeartTimer <= 18 * HeartRate) {heartframes = 2
+            ;} else if (HeartTimer <= 24 * HeartRate) {heartframes = 3
+            ;} else {heartframes = 1
+            ;}
+            
 
             if (heartIndex < fullHeartCount) {
-                heartBgImg = gHeartFullTex;
+                heartBgImg = gHeartNormalTex;
             } else if (heartIndex == fullHeartCount) {
-                heartBgImg = sHeartTextures[curHeartFraction];
+                heartBgImg = sHeartOldTextures[heartframes];
             } else {
-                heartBgImg = gHeartEmptyTex;
+                heartBgImg = gHeartEmptyOldTex;
             }
-        } else {
-            if (heartIndex < fullHeartCount) {
-                if (curColorSet != 4) {
-                    curColorSet = 4;
-                    gDPPipeSync(OVERLAY_DISP++);
-                    gDPSetPrimColor(OVERLAY_DISP++, 0, 0, sHeartsDDPrim[0][0], sHeartsDDPrim[0][1], sHeartsDDPrim[0][2],
-                                    interfaceCtx->healthAlpha);
-                    gDPSetEnvColor(OVERLAY_DISP++, sHeartsDDEnv[0][0], sHeartsDDEnv[0][1], sHeartsDDEnv[0][2], 255);
-                }
-            } else if (heartIndex == fullHeartCount) {
-                if (curColorSet != 5) {
-                    curColorSet = 5;
-                    gDPPipeSync(OVERLAY_DISP++);
-                    gDPSetPrimColor(OVERLAY_DISP++, 0, 0, sBeatingHeartsDDPrim[0], sBeatingHeartsDDPrim[1],
-                                    sBeatingHeartsDDPrim[2], interfaceCtx->healthAlpha);
-                    gDPSetEnvColor(OVERLAY_DISP++, sBeatingHeartsDDEnv[0], sBeatingHeartsDDEnv[1],
-                                   sBeatingHeartsDDEnv[2], 255);
-                }
-            } else if (heartIndex > fullHeartCount) {
-                if (curColorSet != 6) {
-                    curColorSet = 6;
-                    gDPPipeSync(OVERLAY_DISP++);
-                    gDPSetPrimColor(OVERLAY_DISP++, 0, 0, sHeartsDDPrim[0][0], sHeartsDDPrim[0][1], sHeartsDDPrim[0][2],
-                                    interfaceCtx->healthAlpha);
-                    gDPSetEnvColor(OVERLAY_DISP++, sHeartsDDEnv[0][0], sHeartsDDEnv[0][1], sHeartsDDEnv[0][2], 255);
-                }
-            } else {
-                if (curColorSet != 7) {
-                    curColorSet = 7;
-                    gDPPipeSync(OVERLAY_DISP++);
-                    gDPSetPrimColor(OVERLAY_DISP++, 0, 0, sHeartsDDPrim[1][0], sHeartsDDPrim[1][1], sHeartsDDPrim[1][2],
-                                    interfaceCtx->healthAlpha);
-                    gDPSetEnvColor(OVERLAY_DISP++, sHeartsDDEnv[1][0], sHeartsDDEnv[1][1], sHeartsDDEnv[1][2], 255);
-                }
-            }
+        
 
-            if (heartIndex < fullHeartCount) {
-                heartBgImg = gDefenseHeartFullTex;
-            } else if (heartIndex == fullHeartCount) {
-                heartBgImg = sHeartDDTextures[curHeartFraction];
-            } else {
-                heartBgImg = gDefenseHeartEmptyTex;
-            }
-        }
+
+
 
         if (curBgImgLoaded != heartBgImg) {
             curBgImgLoaded = heartBgImg;
-            gDPLoadTextureBlock(OVERLAY_DISP++, heartBgImg, G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0,
+            gDPLoadTextureBlock(OVERLAY_DISP++, heartBgImg, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                                 G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
                                 G_TX_NOLOD, G_TX_NOLOD);
         }
@@ -464,18 +436,18 @@ void Health_DrawMeter(PlayState* play) {
                 }
             }
 
-            heartCenterY = 26.0f + offsetY + posY;
-            heartCenterX = 30.0f + offsetX;
+            heartCenterY = 24.0f + offsetY;
+            heartCenterX = 35.0f + offsetX;
             heartTexCoordPerPixel = 1.0f;
-            heartTexCoordPerPixel /= 0.68f;
+            heartTexCoordPerPixel /= 1.0f;
             heartTexCoordPerPixel *= 1 << 10;
             halfHeartLength = 8.0f;
-            halfHeartLength *= 0.68f;
-            gSPTextureRectangle(OVERLAY_DISP++, WIDE_DIV(((heartCenterX - halfHeartLength) * 4), WIDE_GET_4_3),
+            halfHeartLength *= 1.0f;
+            gSPTextureRectangle(OVERLAY_DISP++, (s32)((heartCenterX - halfHeartLength) * 4),
                                 (s32)((heartCenterY - halfHeartLength) * 4),
-                                WIDE_DIV(((heartCenterX + halfHeartLength) * 4), WIDE_GET_RATIO),
+                                (s32)((heartCenterX + halfHeartLength) * 4),
                                 (s32)((heartCenterY + halfHeartLength) * 4), G_TX_RENDERTILE, 0, 0,
-                                WIDE_DIV(heartTexCoordPerPixel, WIDE_GET_RATIO), (s32)heartTexCoordPerPixel);
+                                (s32)heartTexCoordPerPixel, (s32)heartTexCoordPerPixel);
         } else {
             if ((ddHeartCountMinusOne < 0) || (heartIndex > ddHeartCountMinusOne)) {
                 if (curCombineModeSet != 2) {
@@ -495,10 +467,9 @@ void Health_DrawMeter(PlayState* play) {
 
             {
                 Mtx* matrix = GRAPH_ALLOC(gfxCtx, sizeof(Mtx));
-                f32 wideOffsetX = USE_WIDESCREEN ? (offsetX - (30.f * WIDE_GET_16_9)) : offsetX;
                 Matrix_SetTranslateScaleMtx2(
-                    matrix, 1.0f - (0.32f * beatingHeartPulsingSize), 1.0f - (0.32f * beatingHeartPulsingSize),
-                    1.0f - (0.32f * beatingHeartPulsingSize), -130.0f + wideOffsetX, 94.5f - offsetY - posY, 0.0f);
+                    matrix, 1.0f, 1.0f,
+                    1.0f, offsetX - 125.0f, 96.0f - offsetY, 0.0f);
                 gSPMatrix(OVERLAY_DISP++, matrix, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
                 gSPVertex(OVERLAY_DISP++, beatingHeartVtx, 4, 0);
                 gSP1Quadrangle(OVERLAY_DISP++, 0, 2, 3, 1, 0);

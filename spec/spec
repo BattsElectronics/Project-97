@@ -1145,6 +1145,12 @@ endseg
 #endif
 
 beginseg
+    name "ovl_En_Human"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Human/z_en_human.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Human/ovl_En_Human_reloc.o"
+endseg
+
+beginseg
     name "gameplay_keep"
     compress
     romalign 0x1000

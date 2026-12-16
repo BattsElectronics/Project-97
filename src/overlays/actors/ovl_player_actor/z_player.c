@@ -1689,7 +1689,7 @@ static LinkAnimationHeader* D_80854378[] = {
 static u8 D_80854380[2] = { PLAYER_MWA_SPIN_ATTACK_1H, PLAYER_MWA_SPIN_ATTACK_2H };
 static u8 D_80854384[2] = { PLAYER_MWA_BIG_SPIN_1H, PLAYER_MWA_BIG_SPIN_2H };
 
-static u16 sItemButtons[] = { BTN_B, BTN_CLEFT, BTN_CDOWN, BTN_CRIGHT };
+static u16 sItemButtons[] = { BTN_NOTB, BTN_CLEFT, BTN_CDOWN, BTN_CRIGHT };
 
 static u8 sMagicSpellCosts[] = { 12, 24, 24, 12, 24, 12 };
 
@@ -1865,7 +1865,7 @@ s32 func_80832594(Player* this, s32 arg1, s32 arg2) {
     this->av2.actionVar2 +=
         arg1 + (s16)(ABS(controlStickAngleDiff) * fabsf(sControlStickMagnitude) * 2.5415802156203426e-06f);
 
-    if (CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B)) {
+    if (CHECK_BTN_ANY(sControlInput->press.button, BTN_NOTA | BTN_NOTB)) {
         this->av2.actionVar2 += 5;
     }
 
@@ -3045,13 +3045,13 @@ s32 func_80834D2C(Player* this, PlayState* play) {
 }
 
 int func_80834E44(PlayState* play) {
-    return (play->shootingGalleryStatus > 0) && CHECK_BTN_ALL(sControlInput->press.button, BTN_B);
+    return (play->shootingGalleryStatus > 0) && CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTB);
 }
 
 int func_80834E7C(PlayState* play) {
     return (play->shootingGalleryStatus != 0) &&
            ((play->shootingGalleryStatus < 0) ||
-            CHECK_BTN_ANY(sControlInput->cur.button, BTN_A | BTN_B | BTN_CUP | BTN_CDOWN | BTN_CLEFT | BTN_CRIGHT));
+            CHECK_BTN_ANY(sControlInput->cur.button, BTN_NOTA | BTN_NOTB | BTN_CUP | BTN_CDOWN | BTN_CLEFT | BTN_CRIGHT));
 }
 
 s32 func_80834EB8(Player* this, PlayState* play) {
@@ -5035,11 +5035,11 @@ s32 Player_ActionHandler_12(Player* this, PlayState* play) {
         if ((this->actor.wallBgId != BGCHECK_SCENE) && (sTouchedWallFlags & WALL_FLAG_6)) {
             if (this->ledgeClimbDelayTimer >= 6) {
                 this->stateFlags2 |= PLAYER_STATE2_2;
-                if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+                if (CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA)) {
                     sp3C = 1;
                 }
             }
-        } else if ((this->ledgeClimbDelayTimer >= 6) || CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+        } else if ((this->ledgeClimbDelayTimer >= 6) || CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA)) {
             sp3C = 1;
         }
 
@@ -5390,7 +5390,7 @@ s32 Player_ActionHandler_1(Player* this, PlayState* play) {
     if ((this->doorType != PLAYER_DOORTYPE_NONE) &&
         (!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) ||
          ((this->heldActor != NULL) && (this->heldActor->id == ACTOR_EN_RU1)))) {
-        if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A) || (Player_Action_TryOpeningDoor == this->actionFunc)) {
+        if (CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA) || (Player_Action_TryOpeningDoor == this->actionFunc)) {
             doorActor = this->doorActor;
 
             if (this->doorType <= PLAYER_DOORTYPE_AJAR) {
@@ -6236,7 +6236,7 @@ s32 Player_ActionHandler_Talk(Player* this, PlayState* play) {
             // "Speak" or "Check" will appear on the A button in the HUD.
             this->stateFlags2 |= PLAYER_STATE2_CAN_ACCEPT_TALK_OFFER;
 
-            if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A) ||
+            if (CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA) ||
                 (talkOfferActor->flags & ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED)) {
                 // Talk Offer has been accepted.
                 // Clearing `cUpTalkActor` guarantees that `talkOfferActor` is the actor that will be spoken to
@@ -6336,7 +6336,7 @@ void func_8083BA90(PlayState* play, Player* this, s32 arg2, f32 xzSpeed, f32 yVe
 s32 func_8083BB20(Player* this) {
     if (!(this->stateFlags1 & PLAYER_STATE1_SHIELDING) && (Player_GetMeleeWeaponHeld(this) != 0)) {
         if (sUseHeldItem ||
-            ((this->actor.category != ACTORCAT_PLAYER) && CHECK_BTN_ALL(sControlInput->press.button, BTN_B))) {
+            ((this->actor.category != ACTORCAT_PLAYER) && CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTB))) {
             return 1;
         }
     }
@@ -6391,7 +6391,7 @@ void func_8083BCD0(Player* this, PlayState* play, s32 controlStickDirection) {
 s32 Player_ActionHandler_10(Player* this, PlayState* play) {
     s32 controlStickDirection;
 
-    if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A) && (play->roomCtx.curRoom.type != ROOM_TYPE_INDOORS) &&
+    if (CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA) && (play->roomCtx.curRoom.type != ROOM_TYPE_INDOORS) &&
         (sFloorType != FLOOR_TYPE_7) &&
         (SurfaceType_GetFloorEffect(&play->colCtx, this->actor.floorPoly, this->actor.floorBgId) != FLOOR_EFFECT_1)) {
         controlStickDirection = this->controlStickDirections[this->controlStickDataIndex];
@@ -6494,7 +6494,7 @@ void func_8083C148(Player* this, PlayState* play) {
  */
 s32 Player_ActionHandler_Roll(Player* this, PlayState* play) {
     if (!Player_UpdateHostileLockOn(this) && !sUpperBodyIsBusy && !(this->stateFlags1 & PLAYER_STATE1_23) &&
-        CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+        CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA)) {
         if (Player_TryRoll(this, play)) {
             return true;
         } else if ((this->putAwayCooldownTimer == 0) && (this->heldItemAction >= PLAYER_IA_SWORD_MASTER)) {
@@ -6571,13 +6571,13 @@ s32 func_8083C484(Player* this, f32* arg1, s16* arg2) {
 }
 
 void func_8083C50C(Player* this) {
-    if ((this->unk_844 > 0) && !CHECK_BTN_ALL(sControlInput->cur.button, BTN_B)) {
+    if ((this->unk_844 > 0) && !CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTB)) {
         this->unk_844 = -this->unk_844;
     }
 }
 
 s32 Player_ActionHandler_8(Player* this, PlayState* play) {
-    if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_B)) {
+    if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTB)) {
         if (!(this->stateFlags1 & PLAYER_STATE1_SHIELDING) && (Player_GetMeleeWeaponHeld2(this) != 0) &&
             (this->unk_844 == 1) && (this->heldItemAction != PLAYER_IA_DEKU_STICK)) {
             if ((this->heldItemAction != PLAYER_IA_SWORD_BIGGORON) ||
@@ -6867,7 +6867,7 @@ void func_8083D0A8(PlayState* play, Player* this, f32 arg2) {
 
 s32 func_8083D12C(PlayState* play, Player* this, Input* arg2) {
     if (!(this->stateFlags1 & PLAYER_STATE1_10) && !(this->stateFlags2 & PLAYER_STATE2_10)) {
-        if ((arg2 == NULL) || (CHECK_BTN_ALL(arg2->press.button, BTN_A) && (ABS(this->unk_6C2) < 12000) &&
+        if ((arg2 == NULL) || (CHECK_BTN_ALL(arg2->press.button, BTN_NOTA) && (ABS(this->unk_6C2) < 12000) &&
                                (this->currentBoots != PLAYER_BOOTS_IRON))) {
 
             Player_SetupAction(play, this, Player_Action_8084DC48, 0);
@@ -7202,7 +7202,7 @@ static struct_80854578 D_80854578[] = {
 s32 Player_ActionHandler_3(Player* this, PlayState* play) {
     EnHorse* rideActor = (EnHorse*)this->rideActor;
 
-    if ((rideActor != NULL) && CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+    if ((rideActor != NULL) && CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA)) {
         f32 unk_04;
         f32 unk_08;
         f32 sp38;
@@ -7376,7 +7376,7 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
                 func_8083E4C4(play, this, giEntry);
                 this->getItemId = GI_NONE;
             }
-        } else if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A) &&
+        } else if (CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA) &&
                    !(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && !(this->stateFlags2 & PLAYER_STATE2_10)) {
             if (this->getItemId != GI_NONE) {
                 GetItemEntry* giEntry = &sGetItemTable[-this->getItemId - 1];
@@ -7478,7 +7478,7 @@ s32 Player_CanThrowCarriedActor(Player* this, Actor* actor) {
 
 s32 Player_ActionHandler_9(Player* this, PlayState* play) {
     if ((this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->heldActor != NULL) &&
-        CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
+        CHECK_BTN_ANY(sControlInput->press.button, BTN_NOTA | BTN_NOTB | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
         if (!func_80835644(play, this, this->heldActor)) {
             if (!Player_CanThrowCarriedActor(this, this->heldActor)) {
                 Player_SetupAction(play, this, Player_Action_808464B0, 1);
@@ -7659,7 +7659,7 @@ s32 Player_TryEnteringCrawlspace(Player* this, PlayState* play, u32 interactWall
             // Give do-action prompt to "Enter on A" for the crawlspace
             this->stateFlags2 |= PLAYER_STATE2_DO_ACTION_ENTER;
 
-            if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+            if (CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA)) {
                 // Enter Crawlspace
                 f32 wallPolyNormalX = COLPOLY_GET_NORMAL(wallPoly->normal.x);
                 f32 wallPolyNormalZ = COLPOLY_GET_NORMAL(wallPoly->normal.z);
@@ -7820,7 +7820,7 @@ s32 Player_ActionHandler_5(Player* this, PlayState* play) {
 
             this->stateFlags2 |= PLAYER_STATE2_0;
 
-            if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_A)) {
+            if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTA)) {
 
                 if ((this->actor.wallBgId != BGCHECK_SCENE) &&
                     ((wallPolyActor = DynaPoly_GetActor(&play->colCtx, this->actor.wallBgId)) != NULL)) {
@@ -7857,7 +7857,7 @@ s32 Player_ActionHandler_5(Player* this, PlayState* play) {
 
 s32 func_8083F9D0(PlayState* play, Player* this) {
     if ((this->actor.bgCheckFlags & BGCHECKFLAG_PLAYER_WALL_INTERACT) &&
-        ((this->stateFlags2 & PLAYER_STATE2_4) || CHECK_BTN_ALL(sControlInput->cur.button, BTN_A))) {
+        ((this->stateFlags2 & PLAYER_STATE2_4) || CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTA))) {
         DynaPolyActor* wallPolyActor = NULL;
 
         if (this->actor.wallBgId != BGCHECK_SCENE) {
@@ -7898,7 +7898,7 @@ void func_8083FB7C(Player* this, PlayState* play) {
 }
 
 s32 func_8083FBC0(Player* this, PlayState* play) {
-    if (!CHECK_BTN_ALL(sControlInput->press.button, BTN_A) &&
+    if (!CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA) &&
         (this->actor.bgCheckFlags & BGCHECKFLAG_PLAYER_WALL_INTERACT) &&
         ((sTouchedWallFlags & WALL_FLAG_3) || (sTouchedWallFlags & WALL_FLAG_1) ||
          SurfaceType_CheckWallFlag2(&play->colCtx, this->actor.wallPoly, this->actor.wallBgId))) {
@@ -9590,7 +9590,7 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
             heldActor = this->heldActor;
 
             if (!func_80835644(play, this, heldActor) && (heldActor->id == ACTOR_EN_NIW) &&
-                CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
+                CHECK_BTN_ANY(sControlInput->press.button, BTN_NOTA | BTN_NOTB | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
                 func_8084409C(play, this, this->speedXZ + 2.0f, this->actor.velocity.y + 2.0f);
             }
         }
@@ -9841,7 +9841,7 @@ s32 func_80844BE4(Player* this, PlayState* play) {
     if (Player_StartCsAction(play, this)) {
         this->stateFlags2 |= PLAYER_STATE2_17;
     } else {
-        if (!CHECK_BTN_ALL(sControlInput->cur.button, BTN_B)) {
+        if (!CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTB)) {
             s32 temp;
 
             if ((this->unk_858 >= 0.85f) || Player_CanSpinAttack(this)) {
@@ -9915,7 +9915,7 @@ void Player_Action_80844E68(Player* this, PlayState* play) {
             if (this->unk_858 >= 0.1f) {
                 this->unk_845 = 0;
                 this->av2.actionVar2 = 1;
-            } else if (!CHECK_BTN_ALL(sControlInput->cur.button, BTN_B)) {
+            } else if (!CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTB)) {
                 func_80844D68(this, play);
             }
         } else if (!func_80844BE4(this, play)) {
@@ -10400,7 +10400,7 @@ void Player_Action_80846260(Player* this, PlayState* play) {
         } else if (LinkAnimation_OnFrame(&this->skelAnime, 25.0f)) {
             Player_PlayVoiceSfx(this, NA_SE_VO_LI_SWORD_L);
         }
-    } else if (CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
+    } else if (CHECK_BTN_ANY(sControlInput->press.button, BTN_NOTA | BTN_NOTB | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
         Player_SetupAction(play, this, Player_Action_80846358, 1);
         Player_AnimPlayOnce(play, this, &gPlayerAnim_link_silver_throw);
     }
@@ -12241,8 +12241,8 @@ void Player_Update(Actor* thisx, PlayState* play) {
         if (this->textboxBtnCooldownTimer != 0) {
             // Prevent the usage of A/B/C-up.
             // Helps avoid accidental inputs when mashing to close the final textbox.
-            input.cur.button &= ~(BTN_A | BTN_B | BTN_CUP);
-            input.press.button &= ~(BTN_A | BTN_B | BTN_CUP);
+            input.cur.button &= ~(BTN_NOTA | BTN_NOTB | BTN_CUP);
+            input.press.button &= ~(BTN_NOTA | BTN_NOTB | BTN_CUP);
         }
     }
 
@@ -12559,7 +12559,7 @@ void func_8084B158(PlayState* play, Player* this, Input* input, f32 arg3) {
     f32 temp;
     f32 limit;
 
-    if ((input != NULL) && CHECK_BTN_ANY(input->press.button, BTN_A | BTN_B)) {
+    if ((input != NULL) && CHECK_BTN_ANY(input->press.button, BTN_NOTA | BTN_NOTB)) {
         temp = limit = FRAMERATE_CONST(1.0f, 1.2f);
     } else {
         temp = FRAMERATE_CONST(0.5f, 0.6f);
@@ -12592,11 +12592,11 @@ void Player_Action_8084B1D8(Player* this, PlayState* play) {
         Player_UpdateHostileLockOn(this) || (this->focusActor != NULL) ||
         (func_8083AD4C(play, this) == CAM_MODE_NORMAL) ||
         (((this->unk_6AD == 2) &&
-          (CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_R) || Player_FriendlyLockOnOrParallel(this) ||
+          (CHECK_BTN_ANY(sControlInput->press.button, BTN_NOTA | BTN_NOTB | BTN_R) || Player_FriendlyLockOnOrParallel(this) ||
            (!func_8002DD78(this) && !func_808334B4(this)))) ||
          ((this->unk_6AD == 1) &&
           CHECK_BTN_ANY(sControlInput->press.button,
-                        BTN_A | BTN_B | BTN_R | BTN_CUP | BTN_CDOWN | BTN_CLEFT | BTN_CRIGHT)))) {
+                        BTN_NOTA | BTN_NOTB | BTN_R | BTN_CUP | BTN_CDOWN | BTN_CLEFT | BTN_CRIGHT)))) {
         func_8083C148(this, play);
         Sfx_PlaySfxCentered(NA_SE_SY_CAMERA_ZOOM_UP);
     } else if ((DECR(this->av2.actionVar2) == 0) || (this->unk_6AD != 2)) {
@@ -12881,7 +12881,7 @@ void Player_Action_8084BBE4(Player* this, PlayState* play) {
             return;
         }
 
-        if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_A) || (this->actor.shape.feetFloorFlag != 0)) {
+        if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTA) || (this->actor.shape.feetFloorFlag != 0)) {
             func_80837B60(this);
             if (this->av1.actionVar1 < 0) {
                 this->speedXZ = -0.8f;
@@ -13231,7 +13231,7 @@ s32 func_8084C9BC(Player* this, PlayState* play) {
             this->stateFlags2 |= PLAYER_STATE2_22;
 
             if (EN_HORSE_CHECK_1(rideActor) ||
-                (EN_HORSE_CHECK_4(rideActor) && CHECK_BTN_ALL(sControlInput->press.button, BTN_A))) {
+                (EN_HORSE_CHECK_4(rideActor) && CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTA))) {
                 rideActor->actor.child = NULL;
                 Player_SetupActionPreserveAnimMovement(play, this, Player_Action_8084D3E4, 0);
                 this->unk_878 = sp34 - rideActor->actor.world.pos.y;
@@ -13453,7 +13453,7 @@ void Player_Action_8084CC98(Player* this, PlayState* play) {
         }
 
         if (this->stateFlags1 & PLAYER_STATE1_20) {
-            if ((func_8083AD4C(play, this) == CAM_MODE_NORMAL) || CHECK_BTN_ANY(sControlInput->press.button, BTN_A) ||
+            if ((func_8083AD4C(play, this) == CAM_MODE_NORMAL) || CHECK_BTN_ANY(sControlInput->press.button, BTN_NOTA) ||
                 Player_IsZTargeting(this)) {
                 this->unk_6AD = 0;
                 this->stateFlags1 &= ~PLAYER_STATE1_20;
@@ -13711,7 +13711,7 @@ void Player_Action_8084DC48(Player* this, PlayState* play) {
         if (this->av1.actionVar1 == 0) {
             if (this->av2.actionVar2 == 0) {
                 if (LinkAnimation_Update(play, &this->skelAnime) ||
-                    ((this->skelAnime.curFrame >= 22.0f) && !CHECK_BTN_ALL(sControlInput->cur.button, BTN_A))) {
+                    ((this->skelAnime.curFrame >= 22.0f) && !CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTA))) {
                     func_8083D330(play, this);
                 } else if (LinkAnimation_OnFrame(&this->skelAnime, 20.0f) != 0) {
                     this->actor.velocity.y = -2.0f;
@@ -13724,7 +13724,7 @@ void Player_Action_8084DC48(Player* this, PlayState* play) {
             func_8084B158(play, this, sControlInput, this->actor.velocity.y);
             this->unk_6C2 = 16000;
 
-            if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_A) && !Player_ActionHandler_2(this, play) &&
+            if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTA) && !Player_ActionHandler_2(this, play) &&
                 !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) &&
                 (this->actor.depthInWater < D_80854784[CUR_UPG_VALUE(UPG_SCALE)])) {
                 func_8084DBC4(play, this, -2.0f);
@@ -14599,8 +14599,8 @@ s32 Player_UpdateNoclip(Player* this, PlayState* play) {
 
     sControlInput = &play->state.input[0];
 
-    if ((CHECK_BTN_ALL(sControlInput->cur.button, BTN_L | BTN_R | BTN_A) &&
-         CHECK_BTN_ALL(sControlInput->press.button, BTN_B)) ||
+    if ((CHECK_BTN_ALL(sControlInput->cur.button, BTN_L | BTN_R | BTN_NOTA) &&
+         CHECK_BTN_ALL(sControlInput->press.button, BTN_NOTB)) ||
         (CHECK_BTN_ALL(sControlInput->cur.button, BTN_L) && CHECK_BTN_ALL(sControlInput->press.button, BTN_DRIGHT))) {
 
         sNoclipEnabled ^= 1;
@@ -14674,11 +14674,11 @@ s32 Player_UpdateNoclip(Player* this, PlayState* play) {
 
         if (!CHECK_BTN_ALL(sControlInput->cur.button, BTN_L)) {
 
-            if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_B)) {
+            if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTB)) {
                 yvel = 1.0f;
             }
 
-            else if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_A)) {
+            else if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_NOTA)) {
                 yvel = -1.0f;
             }
 
@@ -16015,7 +16015,7 @@ void func_808524B0(PlayState* play, Player* this, CsCmdActorCue* cue) {
 }
 
 void func_808524D0(PlayState* play, Player* this, CsCmdActorCue* cue) {
-    sControlInput->press.button |= BTN_B;
+    sControlInput->press.button |= BTN_NOTB;
 
     Player_Action_80844E68(this, play);
 }

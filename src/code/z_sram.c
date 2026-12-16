@@ -249,14 +249,14 @@ static SavePlayerData sDebugSavePlayerData = {
     }, // playerName
 #endif
     0,                  // n64ddFlag
-    0xE0,               // healthCapacity
-    0xE0,               // health
+    0x80,               // healthCapacity
+    0x50,               // health
     0,                  // magicLevel
     MAGIC_NORMAL_METER, // magic
-    150,                // rupees
+    000,                // rupees
     8,                  // swordHealth
     0,                  // naviTimer
-    true,               // isMagicAcquired
+    false,               // isMagicAcquired
     0,                  // unk_1F
     false,              // isDoubleMagicAcquired
     false,              // isDoubleDefenseAcquired
@@ -278,7 +278,7 @@ static SavePlayerData sDebugSavePlayerData = {
 };
 
 static ItemEquips sDebugSaveEquips = {
-    { ITEM_SWORD_MASTER, ITEM_BOW, ITEM_BOMB, ITEM_OCARINA_FAIRY }, // buttonItems
+    { ITEM_SWORD_MASTER, ITEM_BOW, ITEM_BOMB, ITEM_SWORD_BIGGORON }, // buttonItems
     { SLOT_BOW, SLOT_BOMB, SLOT_OCARINA },                          // cButtonSlots
     // equipment
     (EQUIP_VALUE_SWORD_MASTER << (EQUIP_TYPE_SWORD * 4)) | (EQUIP_VALUE_SHIELD_HYLIAN << (EQUIP_TYPE_SHIELD * 4)) |

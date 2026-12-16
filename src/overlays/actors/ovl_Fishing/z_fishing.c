@@ -2278,7 +2278,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
             sLurePosDelta.y += sLureCastDelta.y;
             sLurePosDelta.z += sLureCastDelta.z;
             // air drag by hat or reeling during cast.
-            if (CHECK_BTN_ALL(input->cur.button, BTN_A) || sIsOwnersHatHooked) {
+            if (CHECK_BTN_ALL(input->cur.button, BTN_NOTA) || sIsOwnersHatHooked) {
                 sLurePosDelta.x *= 0.9f;
                 sLurePosDelta.z *= 0.9f;
                 if (!sIsOwnersHatHooked) {
@@ -2453,7 +2453,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
                     if (wiggle > 1.0f) {
                         wiggle = 1.0f;
                     }
-                    if (CHECK_BTN_ALL(input2->press.button, BTN_B)) {
+                    if (CHECK_BTN_ALL(input2->press.button, BTN_NOTB)) {
                         wiggle = 0.5f;
                     }
 
@@ -2490,7 +2490,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
                             sReelLinePos[LINE_SEG_COUNT - 1].y += sLureLineSegPosDelta.y;
                             sLurePos.y += sLureLineSegPosDelta.y;
                         }
-                    } else if (CHECK_BTN_ALL(input2->cur.button, BTN_A)) {
+                    } else if (CHECK_BTN_ALL(input2->cur.button, BTN_NOTA)) {
                         spDC = 0x500;
                         sLureWiggleRotYTarget = sReelLineRot[LINE_SEG_COUNT - 2].y + M_PI;
                         sLureRot.x = 0.0f;
@@ -2516,7 +2516,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
                     sLureWiggleRotYTarget = sReelLineRot[LINE_SEG_COUNT - 2].y + M_PI;
                     sLureRot.x = 0.0f;
                     // lure hopping on land
-                    if (CHECK_BTN_ALL(input->press.button, BTN_B)) {
+                    if (CHECK_BTN_ALL(input->press.button, BTN_NOTB)) {
                         sRodLineSpooled += 6.0f;
                         Sfx_PlaySfxAtPos(&sSoundPos, NA_SE_PL_WALK_GROUND + SURFACE_SFX_OFFSET_SAND);
                     }
@@ -2554,7 +2554,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
 
             sLure1Rotate = 0.0f;
 
-            if ((sLureEquipped == FS_LURE_UNK) && CHECK_BTN_ALL(input->cur.button, BTN_A)) {
+            if ((sLureEquipped == FS_LURE_UNK) && CHECK_BTN_ALL(input->cur.button, BTN_NOTA)) {
                 sLureLineSegPosDelta.y = -2.0f;
 
                 if ((sLureTimer & 1) != 0) {
@@ -2600,7 +2600,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
 
             sLurePosDelta.x = sLurePosDelta.y = sLurePosDelta.z = sLureCastDelta.y = 0.0f;
 
-            if (CHECK_BTN_ALL(input->cur.button, BTN_A)) {
+            if (CHECK_BTN_ALL(input->cur.button, BTN_NOTA)) {
                 if (CHECK_BTN_ALL(input->cur.button, BTN_R)) {
                     sRodLineSpooled += 1.5f;
                     Sfx_PlaySfxCentered(NA_SE_IT_FISHING_REEL_HIGH - SFX_FLAG);
@@ -2640,7 +2640,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
             if ((sLurePos.y <= (WATER_SURFACE_Y(play) + 4.0f)) && (sLurePos.y >= (WATER_SURFACE_Y(play) - 4.0f))) {
                 s16 timer = 63;
 
-                if (CHECK_BTN_ALL(input->cur.button, BTN_A) || (sLureWigglePosY > 1.0f)) {
+                if (CHECK_BTN_ALL(input->cur.button, BTN_NOTA) || (sLureWigglePosY > 1.0f)) {
                     timer = 1;
                 }
 
@@ -2658,7 +2658,7 @@ void Fishing_UpdateLure(Fishing* this, PlayState* play) {
                 sRodLineSpooled += sRodReelingSpeed;
             }
 
-            if (CHECK_BTN_ALL(input->cur.button, BTN_A)) {
+            if (CHECK_BTN_ALL(input->cur.button, BTN_NOTA)) {
                 if ((SQ(sLurePos.x) + SQ(sLurePos.z)) > SQ(920.0f)) {
                     sRodLineSpooled += (1.0f + (KREG_DEBUG(65) * 0.1f));
                 } else {
@@ -2812,7 +2812,7 @@ void func_80B70ED4(Fishing* this, Input* input) {
                 this->rotationStep = 28672.0f;
                 this->speedTarget = 5.0f;
             } else {
-                if ((CHECK_BTN_ALL(input->cur.button, BTN_A) || (sLureWigglePosY > 1.0f)) &&
+                if ((CHECK_BTN_ALL(input->cur.button, BTN_NOTA) || (sLureWigglePosY > 1.0f)) &&
                     (lineLengthSQ < SQ(120.0f))) {
                     this->fishState = 2;
                     this->unk_15E = 0;
@@ -3364,7 +3364,7 @@ void Fishing_UpdateFish(Actor* thisx, PlayState* play2) {
             }
 
             Math_ApproachF(&this->rotationStep, 8192.0f, 1.0f, (KREG_DEBUG(16) * 128) + 384.0f);
-            if (CHECK_BTN_ALL(input->press.button, BTN_A)) {
+            if (CHECK_BTN_ALL(input->press.button, BTN_NOTA)) {
                 this->perception += 0.005f;
             }
 
@@ -3377,7 +3377,7 @@ void Fishing_UpdateFish(Actor* thisx, PlayState* play2) {
                 sWiggleAttraction = 0;
             }
 
-            if (CHECK_BTN_ALL(input->press.button, BTN_B)) {
+            if (CHECK_BTN_ALL(input->press.button, BTN_NOTB)) {
                 this->perception += 0.008f;
             }
 
@@ -3639,7 +3639,7 @@ void Fishing_UpdateFish(Actor* thisx, PlayState* play2) {
 
             if ((sLureBitTimer != 0) && (sLineHooked == 0)) { // pull the line to hook it
                 if (((input->rel.stick_y < -50) && (sStickAdjYPrev > -40)) ||
-                    CHECK_BTN_ALL(input->press.button, BTN_A)) {
+                    CHECK_BTN_ALL(input->press.button, BTN_NOTA)) {
                     f32 temp_f0;
                     s32 pad;
                     f32 rumbleStrength;
@@ -3776,7 +3776,7 @@ void Fishing_UpdateFish(Actor* thisx, PlayState* play2) {
                         }
                     }
                 } else {
-                    if (((this->timerArray[1] & 0xF) == 0) && CHECK_BTN_ALL(input->cur.button, BTN_A) &&
+                    if (((this->timerArray[1] & 0xF) == 0) && CHECK_BTN_ALL(input->cur.button, BTN_NOTA) &&
                         (!(this->fishLength >= 60.0f) || (sFishFightTime >= 2000))) {
                         this->unk_152 = (s16)Rand_ZeroFloat(30.0f) + 15;
                         this->unk_154 = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
@@ -3844,7 +3844,7 @@ void Fishing_UpdateFish(Actor* thisx, PlayState* play2) {
                                2.0f * (this->actor.speed * 1.5f));
             }
 
-            if (CHECK_BTN_ALL(input->cur.button, BTN_A) || (input->rel.stick_y < -30)) {
+            if (CHECK_BTN_ALL(input->cur.button, BTN_NOTA) || (input->rel.stick_y < -30)) {
                 if (sRodPullback < 100) {
                     sRodPullback++;
                 }

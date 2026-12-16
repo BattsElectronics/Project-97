@@ -147,53 +147,38 @@ typedef struct InterfaceContext {
 /**
  * Button HUD positions and colors
  */
-#define A_BUTTON_X 233
-#define A_BUTTON_Y 19
+#define A_BUTTON_X 500
+#define A_BUTTON_Y 18
 
-#if N64_BTN_COLORS
+
 #define A_BUTTON_R 90
 #define A_BUTTON_G 90
 #define A_BUTTON_B 255
-#else
-#define A_BUTTON_R 0
-#define A_BUTTON_G 200
-#define A_BUTTON_B 50
-#endif
 
-#define B_BUTTON_X 160
-#define B_BUTTON_Y 17
+#define B_BUTTON_X 237
+#define B_BUTTON_Y 19
 
-#if N64_BTN_COLORS
-#define B_BUTTON_R 0
-#define B_BUTTON_G 150
-#define B_BUTTON_B 0
-#else
-#define B_BUTTON_R 255
-#define B_BUTTON_G 30
-#define B_BUTTON_B 30
-#endif
 
-#define C_LEFT_BUTTON_X 216
-#define C_LEFT_BUTTON_Y 43
+#define B_BUTTON_R 90
+#define B_BUTTON_G 90
+#define B_BUTTON_B 255
 
-#define C_DOWN_BUTTON_X 242
-#define C_DOWN_BUTTON_Y 57
+#define C_LEFT_BUTTON_X 211
+#define C_LEFT_BUTTON_Y 42
+
+#define C_DOWN_BUTTON_X 240
+#define C_DOWN_BUTTON_Y 56
 
 #define C_RIGHT_BUTTON_X 268
-#define C_RIGHT_BUTTON_Y 43
+#define C_RIGHT_BUTTON_Y 42
 
 #define C_UP_BUTTON_X 254
 #define C_UP_BUTTON_Y 16
 
-#if N64_BTN_COLORS
+
 #define START_BUTTON_R 200
 #define START_BUTTON_G 0
 #define START_BUTTON_B 0
-#else
-#define START_BUTTON_R 120
-#define START_BUTTON_G 120
-#define START_BUTTON_B 120
-#endif
 
 /**
  * These are the colors for the hearts in the interface. The prim color is the red color of the heart
@@ -203,12 +188,12 @@ typedef struct InterfaceContext {
  */
 
 #define HEARTS_PRIM_R 255
-#define HEARTS_PRIM_G 70
-#define HEARTS_PRIM_B 50
+#define HEARTS_PRIM_G 255
+#define HEARTS_PRIM_B 255
 
-#define HEARTS_ENV_R 50
-#define HEARTS_ENV_G 40
-#define HEARTS_ENV_B 60
+#define HEARTS_ENV_R 0
+#define HEARTS_ENV_G 0
+#define HEARTS_ENV_B 0
 
 #define HEARTS_DD_PRIM_R 255
 #define HEARTS_DD_PRIM_G 255
