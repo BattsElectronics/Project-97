@@ -84,6 +84,7 @@ static MapSelectEntry sScenes[] = {
     { "Kakariko Village", MapSelect_LoadGame, ENTR_KAKARIKO_VILLAGE_0 },
     { "Kakariko Village (A+C)", MapSelect_LoadGame, ENTR_OLD_KAKARIKO_VILLAGE_0 },
     { "Graveyard", MapSelect_LoadGame, ENTR_GRAVEYARD_0 },
+    { "Graveyard (A+C)", MapSelect_LoadGame, ENTR_OLD_GRAVEYARD_0 },
     { "Zora's River", MapSelect_LoadGame, ENTR_ZORAS_RIVER_0 },
     { "Kokiri Forest", MapSelect_LoadGame, ENTR_KOKIRI_FOREST_0 },
     { "Sacred Forest Meadow", MapSelect_LoadGame, ENTR_SACRED_FOREST_MEADOW_0 },

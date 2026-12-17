@@ -128,3 +128,4 @@
 /* 0x72 */ DEFINE_SCENE(sw97_hyrule_field_scene, none, SCENE_SW97_HYRULE_FIELD, SDC_DEFAULT, 0, 0)
 /* 0x73 */ DEFINE_SCENE(npctest_scene, none, SCENE_NPCTEST, SDC_DEFAULT, 0, 0)
 /* 0x74 */ DEFINE_SCENE(old_kakariko_village_scene, none, SCENE_OLD_KAKARIKO_VILLAGE, SDC_DEFAULT, 0, 0)
+/* 0x75 */ DEFINE_SCENE(old_graveyard_scene, none, SCENE_OLD_GRAVEYARD, SDC_DEFAULT, 0, 0)
